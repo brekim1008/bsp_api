@@ -1,0 +1,150 @@
+openapi: 3.1.0
+info:
+  title: TheraForms PDF API
+  version: "1.0.0"
+
+servers:
+  - url: https://bsp-api-eg5c.onrender.com
+
+paths:
+  /form/create:
+    post:
+      operationId: create_form
+      summary: Create a blank Acrobat-style BSP PDF
+      responses:
+        "200":
+          description: Created
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  file_url:
+                    type: string
+
+  /form/prefill:
+    post:
+      operationId: prefill_form
+      summary: Create and prefill a BSP PDF from JSON data
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PrefillRequest"
+      responses:
+        "200":
+          description: Prefilled
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  file_url:
+                    type: string
+
+  /signature/image:
+    post:
+      operationId: place_signature_image
+      summary: Place a signature image into a named field
+      parameters:
+        - in: query
+          name: field_name
+          required: true
+          schema:
+            type: string
+        - in: query
+          name: flatten
+          required: false
+          schema:
+            type: boolean
+            default: true
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required: [file]
+              properties:
+                file:
+                  type: string
+                  format: binary
+      responses:
+        "200":
+          description: Signed image placed
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  file_url:
+                    type: string
+
+  /signature/dsig-defaults:
+    post:
+      operationId: add_default_dsig
+      summary: Convert existing signature boxes to true digital signature fields
+      responses:
+        "200":
+          description: Digital signature fields added
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  file_url:
+                    type: string
+
+  /signature/dsig-add:
+    post:
+      operationId: add_dsig_field
+      summary: Add a new digital signature field by rectangle
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/DsigAddRequest"
+      responses:
+        "200":
+          description: Digital signature field added
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  file_url:
+                    type: string
+
+components:
+  schemas:
+    PrefillRequest:
+      type: object
+      required: [data]
+      properties:
+        data:
+            type: object
+            additionalProperties: true
+        flatten:
+            type: boolean
+            default: true
+
+    DsigAddRequest:
+      type: object
+      required: [page_index, field_name, llx, lly, urx, ury]
+      properties:
+        page_index:
+          type: integer
+          minimum: 0
+        field_name:
+          type: string
+        llx:
+          type: number
+        lly:
+          type: number
+        urx:
+          type: number
+        ury:
+          type: number
+

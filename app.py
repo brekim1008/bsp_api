@@ -88,4 +88,19 @@ def signature_dsig_add(req: Request, body: DsigAddBody):
         body.llx, body.lly, body.urx, body.ury
     )
     return {"file_url": file_url(req, out_pdf)}
+from fastapi.responses import FileResponse
+
+@app.get("/")
+def root():
+    return {"ok": True, "service": "BSP PDF Service"}
+
+@app.get("/health")
+def health():
+    return {"status": "ok"}
+
+@app.get("/openapi.yaml")
+def serve_openapi():
+    path = os.path.join(APP_ROOT, "openapi.yaml")
+    return FileResponse(path, media_type="text/yaml")
+
 
