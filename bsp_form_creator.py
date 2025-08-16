@@ -41,6 +41,7 @@ def make_bsp_form(output_path="bsp_form_blank.pdf"):
 
     c.save()
 
+
 # Prefill form fields from a JSON dict
 def prefill_bsp_from_json(input_pdf, data_dict, output_pdf, flatten=False):
     template_pdf = PdfReader(input_pdf)
@@ -54,6 +55,7 @@ def prefill_bsp_from_json(input_pdf, data_dict, output_pdf, flatten=False):
                     if flatten:
                         annotation.AP = None
     PdfWriter().write(output_pdf, template_pdf)
+
 
 # Place a signature image into a field box
 def place_signature_image(input_pdf, image_path, output_pdf, field_name, flatten=True):
@@ -101,6 +103,7 @@ def place_signature_image(input_pdf, image_path, output_pdf, field_name, flatten
                         )
     PdfWriter().write(output_pdf, template_pdf)
 
+
 # Add a default invisible digital signature field
 def add_default_signature_fields(input_pdf, output_pdf):
     template_pdf = PdfReader(input_pdf)
@@ -121,6 +124,7 @@ def add_default_signature_fields(input_pdf, output_pdf):
 
     PdfWriter().write(output_pdf, template_pdf)
 
+
 # Add a digital signature field at a custom location
 def add_digital_signature_field(input_pdf, output_pdf, field_name, llx, lly, urx, ury, page_index=0):
     template_pdf = PdfReader(input_pdf)
@@ -140,3 +144,7 @@ def add_digital_signature_field(input_pdf, output_pdf, field_name, llx, lly, urx
     page.Annots.append(sig_field)
 
     PdfWriter().write(output_pdf, template_pdf)
+
+
+# --- Alias for Render import compatibility ---
+add_default_digital_signature_fields = add_default_signature_fields

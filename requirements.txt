@@ -1,7 +1,7 @@
 fastapi
 uvicorn
-pdfrw
 reportlab
+pdfrw
 pillow
 python-multipart
 pydantic
