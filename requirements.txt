@@ -1,0 +1,7 @@
+fastapi
+uvicorn
+pdfrw
+reportlab
+pillow
+python-multipart
+pydantic
